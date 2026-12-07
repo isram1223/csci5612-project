@@ -50,11 +50,8 @@
 <main id="main" class="wrap">
 
     <h2>Overview</h2>
-    <p>Gradient Boosting is a supervised method that builds a model as a running sum of small deciion trees added one after another. 
-    This is different than AdaBoost because AdaBoost updates observation weights after every round. In contrast, Gradient Boosting fits each new tree directly to the negative gradient of the loss function so it focuses on whatever error is left behind.
-    When squared-error loss is used, the negative gradient is the ordinary residual. This means that each new tree models the re,maining prediction error directly. Furthermore, Gradient Boosting steps along the negative gradient of whichever loss function is being minimized.
-    A learning rate is what shrinks each new tree's contribution before adding it to the continuous sum so the model improved slowly instead od overreacting to excess noise. When there are too many trees added, the model can memorize the training noise and overfit, so settings atre chosen using a validation split before evaluating the fixed model on the held-out set. </p>
-<figure>
+  <p>Gradient Boosting is a supervised method that builds a model as a running sum of small decision trees added one after another. This is different than AdaBoost because AdaBoost updates observation weights after every round. In contrast, Gradient Boosting fits each new tree directly to the negative gradient of the loss function, so it focuses on whatever error is left behind. When squared-error loss is used, the negative gradient is the ordinary residual. This means that each new tree models the remaining prediction error directly. Furthermore, Gradient Boosting steps along the negative gradient of whichever loss function is being minimized. A learning rate is what shrinks each new tree's contribution before adding it to the continuous sum, so the model improved slowly instead of overreacting to excess noise. When there are too many trees added, the model can memorize the training noise and overfit, so settings are chosen using a validation split before evaluating the fixed model on the held-out set.</p>
+    <figure>
       <div class="figbox" style="height: auto !important; min-height: auto !important; max-height: none !important; overflow: visible !important; border: 1px solid #ccc; border-radius: 8px; padding: 10px; background: white;">
         <a href="https://commons.wikimedia.org/wiki/File:Gradient_descent.gif" target="_blank">
           <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Gradient_descent.gif" alt="Animated visualization of gradient descent stepping down a loss surface" loading="lazy" style="width: 100%; max-width: 450px; height: auto; display: block; margin: 0 auto;">
@@ -80,8 +77,7 @@
 
     <h2>Data Prep</h2>
     <p>Prepared dataset: <a href="https://github.com/isram1223/csci5612-project/blob/main/clean_data/clean_labeled_infant_risk.csv">clean_labeled_infant_risk.csv</a>, <a href="https://github.com/isram1223/csci5612-project/blob/main/clean_data/clean_labeled_community_type.csv">clean_labeled_community_type.csv</a>. Training set: <a href="https://github.com/isram1223/csci5612-project/blob/main/clean_data/gb_train.csv">gb_train.csv</a>. Testing set: <a href="https://github.com/isram1223/csci5612-project/blob/main/clean_data/gb_test.csv">gb_test.csv</a>.Raw data: <a href="https://github.com/isram1223/csci5612-project/tree/main/raw_data">raw_data folder</a>.</p>
-    <p>Because Gradient Boosting is a supervised ensemble learning model, it needs labeled and numeric data. The model uses county socioeconmic, demographic, health behaviors, mental distress, and healthcare access variables alongside community_type to predict the infant risk tier outcome. This was labeled as "Low Risk", "Moderate Risk", and "High Risk." The categorical community type feature was one-hot encoded into binary indicator columns for Metro, Micro/Suburban, and Rural counties. The dataset of 2,491 counties was split itno two parts, a training set with 75% of the data and a testing set with 25% of the data. These two sets must be completely disjoint so the model is evaluated on iunseen data, preventing data leakage and ensuring accurately measured predictive power. </p>
-
+    <p>Because Gradient Boosting is a supervised ensemble learning model, it needs labeled and numeric data. The model uses county socioeconomic, demographic, health behaviors, mental distress, and healthcare access variables alongside community_type to predict the infant risk tier outcome. This was labeled as "Low Risk", "Moderate Risk", and "High Risk." The categorical community type feature was one-hot encoded into binary indicator columns for Metro, Micro/Suburban, and Rural counties. The dataset of 2,491 counties was split into two parts, a training set with 75% of the data and a testing set with 25% of the data. These two sets must be completely disjoint, so the model is evaluated on unseen data, preventing data leakage and ensuring accurately measured predictive power.</p>
     <figure>
       <div class="figbox">
         <a href="images/gb_encoded_sample.png"><img src="images/gb_encoded_sample.png" alt="Sample of the Encoded Gradient Boosting Dataset" loading="lazy" onerror="this.closest('.figbox').classList.add('missing')"></a>
@@ -119,8 +115,7 @@
     <p>Python was used with the primary packages of pandas, numpy, scikit-learn, and matplotlib. Importantly scikit-learn's GradientBoostingClassifiers requires strict nunmeric inputs, so community tpe had to be one hot encoded. </p>
 
     <h2>Results</h2>
-    <p>Both learning rate and the number of trees were tuned on a validation split of the training set, tracking validation error as trees were added. The validation error reached its lowest point of 31.55% at 64 trees with a learning rate of 0.1, while the higher learning rates of 0.3 and 1.0 started overfitting as more trees were added. Evaluated only once on the testing set, the fixed model achieced an accuracy of 68.70%. This is well above the baseline of 35.47% and correctly classified 166 Low Risk, 124 Moderate Risk, and 138  High Risk counties. Compared to AdaBoost (66.13% accuracy), Gradient Boosting improved test accuracy by about 2.6 percentage points by fitting sequential trees to residual erros instead od reweighing counties with decision stumps. </p>
-
+    <p>Both learning rate and the number of trees were tuned on a validation split of the training set, tracking validation error as trees were added. The validation error reached its lowest point of 31.55% at 64 trees with a learning rate of 0.1, while the higher learning rates of 0.3 and 1.0 started overfitting as more trees were added. Evaluated only once on the testing set, the fixed model achieved an accuracy of 68.70%. This is well above the baseline of 35.47% and correctly classified 166 Low Risk, 124 Moderate Risk, and 138 High Risk counties. Compared to AdaBoost (66.13% accuracy), Gradient Boosting improved test accuracy by about 2.6 percentage points by fitting sequential trees to residual errors instead of reweighing counties with decision stumps.</p>
     <figure>
       <div class="figbox">
         <a href="images/gb_tuning_curve.png"><img src="images/gb_tuning_curve.png" alt="Gradient Boosting Validation Error as Boosting Rounds Are Added" loading="lazy" onerror="this.closest('.figbox').classList.add('missing')"></a>
@@ -138,8 +133,7 @@
     </figure>
 
     <h2>Conclusions</h2>
-    <p>Gradient Boosting showed that sequentially fitting small deicsion trees to residual errors can reliably classify counties into nfant health risk tiers using socioeconomic, healht, and community-type data, reaching 68.70% test accuracy. The most of the reamining erros occured between adjacent tiers rather than confusing Low and High Risk counties. This confirms that county-level conditions provide a strong signal for elevated low birth weight risk even where the borderline communities overlap. </p>
-
+   <p>Gradient Boosting showed that sequentially fitting small decision trees to residual errors can reliably classify counties into infant health risk tiers using socioeconomic, health, and community-type data, reaching 68.70% test accuracy. Most of the remaining errors occurred between adjacent tiers rather than confusing Low and High Risk counties. This confirms that county-level conditions provide a strong signal for elevated low birth weight risk even where the borderline communities overlap.</p>
 </main>
 <footer class="foot">
   <div class="wrap">

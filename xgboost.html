@@ -50,7 +50,8 @@
 <main id="main" class="wrap">
 
     <h2>Overview</h2>
-    <p>[Write your Overview here.]</p>
+      <p>XGBoosting builds on standard gradient boosting by adding explicit refualixation and early stopping to prevent overfitting.
+      Unlike normal gradient boosting, XGBoost includes complexity penalities in the objective function. This penalizes the number of terminal leaves in each tree and large leaf weights so individuals leaves cannot take extreme values on small or noisy counties. It is also uses second-rder gradient infornmation to find better trees splits faster. XGBoosting monitors validation set during training and uses earlt stopping to sto adding trees as soo nas validation loss stops improving, this keeps the model from overifttnig extra rounds. </p>
 <figure>
       <div class="figbox" style="height: auto !important; min-height: auto !important; max-height: none !important; overflow: visible !important; border: 1px solid #ccc; border-radius: 8px; padding: 10px; background: white;">
         <a href="https://commons.wikimedia.org/wiki/File:Optimizer_Animations.gif" target="_blank">
@@ -58,7 +59,7 @@
         </a>
       </div>
       <figcaption>
-        <strong>Figure 1.</strong> [Write your caption here.]
+        <strong>Figure 1.</strong> Animated 3d visual comparing iterative gradient-based optimization traajectories across a oss surface. 
         <em>Source: Wikimedia Commons, "File:Optimizer Animations.gif", <a href="https://commons.wikimedia.org/wiki/File:Optimizer_Animations.gif" target="_blank">https://commons.wikimedia.org/wiki/File:Optimizer_Animations.gif</a>.</em>
       </figcaption>
     </figure>
@@ -70,21 +71,22 @@
         </a>
       </div>
       <figcaption>
-        <strong>Figure 2.</strong> [Write your caption here.]
+        <strong>Figure 2.</strong> Training error vs validation error across boosting interations. This illustrated the early stopping point where trainign stops before validation error rises becaue of overfitting.
         <em>Source: Wikimedia Commons, "File:Early-Stopping Graph.png", <a href="https://commons.wikimedia.org/wiki/File:Early-Stopping_Graph.png" target="_blank">https://commons.wikimedia.org/wiki/File:Early-Stopping_Graph.png</a>.</em>
       </figcaption>
     </figure>
 
     <h2>Data Prep</h2>
     <p>Prepared dataset: <a href="https://github.com/isram1223/csci5612-project/blob/main/clean_data/clean_labeled_infant_risk.csv">clean_labeled_infant_risk.csv</a>, <a href="https://github.com/isram1223/csci5612-project/blob/main/clean_data/clean_labeled_community_type.csv">clean_labeled_community_type.csv</a>. Training set: <a href="https://github.com/isram1223/csci5612-project/blob/main/clean_data/xg_train.csv">xg_train.csv</a>. Testing set: <a href="https://github.com/isram1223/csci5612-project/blob/main/clean_data/xg_test.csv">xg_test.csv</a>.Raw data: <a href="https://github.com/isram1223/csci5612-project/tree/main/raw_data">raw_data folder</a>.</p>
-    <p>[Write your Data Prep here.]</p>
+    <p> XGBoost is supervises and required labeled outcomes and numeric inputs. County socioeconmic, demographic, helth bevhaior, mentral distress, and healthcare access variables were along with community type. Community type was one-hot encoded. The three infant risk teirs of Low, Moderate, and High Risk were aso endoed into numeric class labels. 
+    The dataset was split into a 75% training set and 25% test set. These two groups must be completelty disjount to prevent data leakage and ensure the final test accuracy reflects true generalizwstion on unseen counties. </p>
 
     <figure>
       <div class="figbox">
         <a href="images/xg_encoded_sample.png"><img src="images/xg_encoded_sample.png" alt="Sample of the Encoded XGBoost Dataset" loading="lazy" onerror="this.closest('.figbox').classList.add('missing')"></a>
         <div class="ph">Save as <code>images/xg_encoded_sample.png</code>.</div>
       </div>
-      <figcaption><strong>Figure 3.</strong> [Caption for Figure 3.]</figcaption>
+      <figcaption><strong>Figure 3.</strong> Sample rows of prepared and numeric-econgoded dataset.</figcaption>
     </figure>
 
     <figure>
@@ -92,7 +94,7 @@
         <a href="images/xg_data_split.png"><img src="images/xg_data_split.png" alt="Table showing the XGBoost train and test data split" loading="lazy" onerror="this.closest('.figbox').classList.add('missing')"></a>
         <div class="ph">Save as <code>images/xg_data_split.png</code>.</div>
       </div>
-      <figcaption><strong>Figure 4.</strong> [Caption for Figure 4.]</figcaption>
+      <figcaption><strong>Figure 4.</strong> Train and test dataset split breakdown (1,868 training counties, 523 testing counties.</figcaption>
     </figure>
 
     <figure>
@@ -100,7 +102,7 @@
         <a href="images/xg_train_sample.png"><img src="images/xg_train_sample.png" alt="Sample of the XGBoost Training Set" loading="lazy" onerror="this.closest('.figbox').classList.add('missing')"></a>
         <div class="ph">Save as <code>images/xg_train_sample.png</code>.</div>
       </div>
-      <figcaption><strong>Figure 5.</strong> [Caption for Figure 5.]</figcaption>
+      <figcaption><strong>Figure 5.</strong> Random sample rows from training set. </figcaption>
     </figure>
 
     <figure>
@@ -108,12 +110,12 @@
         <a href="images/xg_test_sample.png"><img src="images/xg_test_sample.png" alt="Sample of the XGBoost Testing Set" loading="lazy" onerror="this.closest('.figbox').classList.add('missing')"></a>
         <div class="ph">Save as <code>images/xg_test_sample.png</code>.</div>
       </div>
-      <figcaption><strong>Figure 6.</strong> [Caption for Figure 6.]</figcaption>
+      <figcaption><strong>Figure 6.</strong> Random sample rows from testing set. </figcaption>
     </figure>
 
     <h2>Code</h2>
     <p>View the code here: <a href="https://github.com/isram1223/csci5612-project/blob/main/code/xgb.py" target="_blank">xgb.py</a></p>
-    <p>[Write your Code description here.]</p>
+    <p>Python was used using mainly pandas, numpy, scikit-learn, matplotlib, and the xgboosting package. A validation split carved out of the trainf set was used to tune hyperparamteres and run early stopping before evalaution the fixed model once a held-out. </p>
 
     <h2>Results</h2>
     <p>[Write your Results here.]</p>
@@ -123,7 +125,7 @@
         <a href="images/xg_tuning_curve.png"><img src="images/xg_tuning_curve.png" alt="XGBoost Validation Accuracy as Boosting Rounds Are Added" loading="lazy" onerror="this.closest('.figbox').classList.add('missing')"></a>
         <div class="ph">Save as <code>images/xg_tuning_curve.png</code>.</div>
       </div>
-      <figcaption><strong>Figure 7.</strong> [Caption for Figure 7.]</figcaption>
+      <figcaption><strong>Figure 7.</strong> XGBoost validation accuracy across boosting roundfs dor four learning rates, pearking at 67.38% at learnig rate of 0.1, with early stopping at rounf 81. </figcaption>
     </figure>
 
     <figure>
@@ -131,7 +133,7 @@
         <a href="images/xg_confusion_matrix.png"><img src="images/xg_confusion_matrix.png" alt="XGBoost Confusion Matrix across Low, Moderate, and High Risk tiers" loading="lazy" onerror="this.closest('.figbox').classList.add('missing')"></a>
         <div class="ph">Save as <code>images/xg_confusion_matrix.png</code>.</div>
       </div>
-      <figcaption><strong>Figure 8.</strong> [Caption for Figure 8.]</figcaption>
+      <figcaption><strong>Figure 8.</strong> Confusion matris for tuned model on testing set, correctly classifying 162 Low Risk, 122 Moderate Risk, and 139 High Risk counties.</figcaption>
     </figure>
 
     <figure>
@@ -139,7 +141,7 @@
         <a href="images/xg_feature_importances.png"><img src="images/xg_feature_importances.png" alt="XGBoost Feature Importances" loading="lazy" onerror="this.closest('.figbox').classList.add('missing')"></a>
         <div class="ph">Save as <code>images/xg_feature_importances.png</code>.</div>
       </div>
-      <figcaption><strong>Figure 9.</strong> [Caption for Figure 9.]</figcaption>
+      <figcaption><strong>Figure 9.</strong> Feature improtanced from tuned model across socioeconomic, demographic, and health indicators. </figcaption>
     </figure>
 
     <h3>Comparison Across All Supervised Models</h3>

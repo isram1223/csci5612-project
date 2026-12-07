@@ -116,20 +116,49 @@
   <figcaption><strong>Figure 2.</strong> <span>This map shows maternity care access by county across the U.S. and Puerto Rico, with 1,113 counties classified as maternity care deserts, 210 with low access, 185 with moderate access, and 1,711 with full access. Source: March of Dimes, "Maternity care access in the U.S." August 11, 2026, <a href="https://www.marchofdimes.org/peristats/reports/united-states/maternity-care-deserts/maternity-care-access">https://www.marchofdimes.org/peristats/reports/united-states/maternity-care-deserts/maternity-care-access</a>.</span></figcaption>
 </figure>
   
-    <h2>Questions</h2>
-    <p>Ten questions guide the project.</p>
-    <ol class="questions">
-      <li>Do communities with higher child poverty tend to have more babies born at low birth weight?</li>
-      <li>Do communities with more uninsured residents tend to have poorer infant health?</li>
-      <li>Do communities where more adults report frequent mental distress or depression tend to have more babies born at low birth weight?</li>
-      <li>Do communities with higher poverty or unemployment tend to have more adults who report frequent mental distress?</li>
-      <li>Are communities with more primary care doctors and mental health providers associated with better infant health and fewer adults reporting frequent mental distress?</li>
-      <li>Do communities with higher teen birth rates tend to have more babies born at low birth weight?</li>
-      <li>Are communities where there are more single-mother households also communities with higher poverty and more babies born at low birth weight?</li>
-      <li>How do metro, micro/suburban, and rural communities differ in infant health, mental health, and access to care?</li>
-      <li>Which community conditions, such as income, education, insurance, access to care, and racial and ethnic makeup, are most closely linked to infant health?</li>
-      <li>Are there distinct types of communities, based on their economic, health, and care conditions, and do those types differ in infant health?</li>
-    </ol>
+    <h2>Q & A</h2>
+   <ol class="questions">
+      <li>
+        Do communities with higher child poverty tend to have more babies born at low birth weight?
+        <p class="answer">Yes. Across the 2,491 U.S. counties in the dataset, counties with higher child poverty also tend to have higher rates of low birth weight. This showed up in the exploratory correlation matrix and scatter plots on the DataPrep_EDA page, and child poverty also stood out as one of the strongest predictors in PCA and XGBoost.</p>
+      </li>
+      <li>
+        How strongly do economic resources and insurance coverage distinguish high-risk counties from lower-risk counties?
+        <p class="answer">Economic resources make a much bigger difference than insurance coverage on its own. In Logistic Regression (which reached 82.34% accuracy classifying high-risk counties at 8.5% low birth weight or above), median household income was one of the strongest protective factors. A one standard deviation increase in median income cut the odds of a county falling into the high-risk group by 41.5%. Uninsured rates mattered much less once income and poverty were included.</p>
+      </li>
+      <li>
+        How do adult mental distress, depression, and sleep relate to each other and to county infant health?
+        <p class="answer">Adult mental distress and diagnosed depression move closely together across counties, and short sleep ended up being one of the top predictors of county infant health risk in XGBoost. This shows that day-to-day stress and poor sleep tend to show up in the exact same communities facing higher low birth weight rates.</p>
+      </li>
+      <li>
+        How strongly do adult mental distress and diagnosed depression move together across U.S. counties?
+        <p class="answer">Very strongly. In the DataPrep_EDA exploration, frequent adult mental distress and diagnosed depression had a strong positive correlation of 0.61 across counties. Counties where more adults report frequent mental distress tend to report higher rates of diagnosed depression.</p>
+      </li>
+      <li>
+        How does primary care physician availability differ across metro, micro/suburban, and rural communities, and does it independently predict infant health?
+        <p class="answer">Rural and micro/suburban counties have fewer primary care doctors per capita than metro counties. This is shown on the DataPrep_EDA page. However, raw primary care doctor counts did not stand out as a top independent predictor of low birth weight in the models. Having doctors counted in a county does not capture whether clinics accept Medicaid, how far mothers have to travel, or whether local hospitals actually have labor and delivery units.</p>
+      </li>
+      <li>
+        Do communities with higher teen birth rates tend to have more babies born at low birth weight?
+        <p class="answer">Yes. Counties in higher infant risk tiers have noticeably higher median teen birth rates. Teen birth rate also showed up as a key split in Decision Trees, had a positive relationship in Linear Regression (about 0.04 percentage points increase in low birth weight for each additional teen birth per 1,000 females), and ranked among the top predictors in XGBoost.</p>
+      </li>
+      <li>
+        Do family structure and daily health behaviors, such as single-mother households, smoking, food insecurity, and short sleep, cluster with poverty and higher low birth weight?
+        <p class="answer">Yes, these pressures all tend to pile up together in the same counties. Across the correlation matrix, clustering, and regression models, counties with more single-mother households, higher adult smoking, higher food insecurity, and shorter sleep also tended to have lower incomes, higher child poverty, and higher low birth weight. In Linear Regression, each 1 percentage point increase in adult smoking was linked to about a 0.07 percentage point increase in low birth weight holding other factors constant.</p>
+      </li>
+      <li>
+        How do metro, micro/suburban, and rural communities differ in infant health, mental health, and access to care?
+        <p class="answer">Median low birth weight rates are fairly similar across metro, micro/suburban, and rural counties, but rural counties have a much wider spread, higher extreme outliers, a slightly larger share of High Risk counties, and lower primary care doctor availability. In addition, 34% of rural counties had to be removed during data cleaning because of missing or suppressed data, compared to 13% of metro and 9% of micro/suburban counties case records. This means that rural challenges are likely even larger than what shows up in complete.</p>
+      </li>
+      <li>
+        Which community conditions—across income, education, health behaviors, access to care, and racial and ethnic makeup—best predict county infant health?
+        <p class="answer">Economic hardship, racial makeup, teen birth rates, and daily health behaviors stand out the most. Across PCA, Decision Trees, Regression, and XGBoost, the strongest predictors were county Black population percentage, child poverty, median household income, teen birth rate, adult smoking, food insecurity, and short sleep. Using all of these indicators together, Gradient Boosting predicted county infant risk tiers with 68.70% accuracy (well above the 35.47% baseline), and Linear Regression explained 68.84% of the variation in low birth weight rates.</p>
+      </li>
+      <li>
+        Are there distinct types of communities, based on their economic, health, and care conditions, and do those types differ in infant health?
+        <p class="answer">Yes. Counties split into two broad structural profiles along a continuous gradient. Even without seeing birth weight data, both K-Means and hierarchical clustering grouped counties into an advantaged cluster averaging 7.5% low birth weight and a more distressed cluster averaging 9.5% low birth weight. Projecting counties in PCA showed one continuous cloud rather than isolated splotches, which explains why borderline counties overlap between neighboring risk tiers.</p>
+      </li>
+     </ol>
 <div class="intro-references" style="margin: 2rem 0; font-size: 0.95rem;">
   <h3>References</h3>
   <ol style="padding-left: 1.5rem;">

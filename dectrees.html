@@ -50,13 +50,7 @@
 <main id="main" class="wrap">
 
     <h2>Overview</h2>
-    <p class=>Decision Trees are a type of non-parametric supervised learning that builds a hierarchical series of recursive, axis-aligned splits. 
-    Every internal node asks a question and every leaf node provides a predicstion based on the majority class.
-    In order to evaluate the "goodness" of a potential split, the algorithm calculates the reduction of impurity. This is done using Gini or Entropy. Entropy specifically measures the chaos within a node with the maximum entropy being a value of 1.0. 0 is the value of a perfecly pure node. Information Gain is the score used to pick the best split.
-    This is calculated by taking the entropy of the parent node and subtracting the size-weighted average of the entropy of the resulting child nodes. The algorithm is greedy and selelcts the feature threshold that maximizes the Information Gain.
-    A tree will continue to split until every leaf is perfectly pure, if given the opportunity, resulting in zero  training error. For a simple example, imagine a parent node split evenly between High Risk and Low Risk counties, giving it a maximum Entropy of 1.0 (total chaos). If the algorithm tests an "Uninsured Rate  > 15%" and it perfectly seperates the two classes into pure child nodes with an Entropy of 0.0, the Information Gain is 1.0.
-    This would be the maximum possible impovement. Because the algorithm can test every single numeric value of every feature as a potential split, and can then combine them endlessly, it is tecnically possible to create an infinite number of unique trees from a single data set.</p>
-
+    <p>Decision Trees are a type of non-parametric supervised learning that builds a hierarchical series of recursive, axis-aligned splits. Every internal node asks a question, and every leaf node provides a prediction based on the majority class. To evaluate the "goodness" of a potential split, the algorithm calculates the reduction of impurity. This is done using Gini or Entropy. Entropy specifically measures the chaos within a node with the maximum entropy being a value of 1.0. 0 is the value of a perfectly pure node. Information Gain is the score used to pick the best split. This is calculated by taking the entropy of the parent node and subtracting the size-weighted average of the entropy of the resulting child nodes. The algorithm is greedy and selects the feature threshold that maximizes the Information Gain. A tree will continue to split until every leaf is perfectly pure, if given the opportunity, resulting in zero training error. For a simple example, imagine a parent node split evenly between High Risk and Low Risk counties, giving it a maximum Entropy of 1.0 (total chaos). If the algorithm tests an "Uninsured Rate > 15%" and it perfectly separates the two classes into pure child nodes with an Entropy of 0.0, the Information Gain is 1.0. This would be the maximum possible improvement. Because the algorithm can test every single numeric value of every feature as a potential split, and can then combine them endlessly, it is technically possible to create an infinite number of unique trees from a single data set.</p>
     <figure>
       <div class="figbox" style="height: auto !important; min-height: auto !important; max-height: none !important; overflow: visible !important; border: 1px solid #ccc; border-radius: 8px; padding: 10px; background: white;">
         <a href="https://www.ibm.com/think/topics/decision-trees" target="_blank">
@@ -83,9 +77,7 @@
 
     <h2>Data</h2>
     <p>Prepared dataset: <a href="https://github.com/isram1223/csci5612-project/blob/main/clean_data/clean_labeled_infant_risk.csv">clean_labeled_infant_risk.csv</a>, <a href="https://github.com/isram1223/csci5612-project/blob/main/clean_data/clean_labeled_community_type.csv">clean_labeled_community_type.csv</a>. Training set: <a href="https://github.com/isram1223/csci5612-project/blob/main/clean_data/dt_train.csv">dt_train.csv</a>. Testing set: <a href="https://github.com/isram1223/csci5612-project/blob/main/clean_data/dt_test.csv">dt_test.csv</a>. Raw data: <a href="https://github.com/isram1223/csci5612-project/tree/main/raw_data">raw_data folder</a>.</p>
-    <p class=>Decision Trees use a labeled dataset partitioned into a completely disjoint training and test set to ensure a valid evaluation on unseen data. In this case a 75% training set and 25% test set were used.
-    Decision Trees split data based on absolute numeric thresholds. They do not calculate geometric distances or probabilities therefore scaling or normalizing the features is not required. In conclusion, the raw, unstandardized percentafes and median ages were used to maximize the interpretability of the final model.</p>
-
+    <p>Decision Trees use a labeled dataset partitioned into a completely disjoint training and test set to ensure a valid evaluation on unseen data. In this case a 75% training set and 25% test set were used. Decision Trees split data based on absolute numeric thresholds. They do not calculate geometric distances or probabilities therefore scaling or normalizing the features is not required. In conclusion, the raw, unstandardized percentages and median ages were used to maximize the interpretability of the final model.</p>
     <figure>
       <div class="figbox">
         <a href="images/dt_data_split.png"><img src="images/dt_data_split.png" alt="Table showing the 75/25 data split" loading="lazy" onerror="this.closest('.figbox').classList.add('missing')"></a>
@@ -115,9 +107,7 @@
     <p class=>This analysis was conducted in Python using the scikit-learn and matplotlib packages. The scikit-learn requires all features to be numeric.</p>
 
     <h2>Results</h2>
-    <p class=>To stop the tree from memorizing the daata, its maximum depth was restricted to 2, 3, and 5. The tree with a depth of 5 had the best accuracy of 61.64%, beating the baseline of 35.47% and the Naïve Bayes model of 59.23%.
-    The tree diagrams use specific colors to make the rules eaasy to follow with green representing Low Risk, purple representing Moderate risk, and orange representing High Risk. The root node shows the most powerful predictor. The color intensity and sample distribution numbers inside each box relfect the purity and majority class of that specific node. Across all the trees, the very first split happens when the Black population is 14.9%. Secondary splits, such as teen birth rates map out how structural disadvantages compound. The confusion matrix breaks down the testing counties across the three risk tiers. The diagonal cells show the successful predictions of 153 Low Risk counties, 121 Moderate Risk counties, and 110 High Risk counties were correctly classified.   </p>
-
+    <p>To stop the tree from memorizing the data, its maximum depth was restricted to 2, 3, and 5. The tree with a depth of 5 had the best accuracy of 61.64%, beating the baseline of 35.47% and the Naïve Bayes model of 59.23%. The tree diagrams use specific colors to make the rules easy to follow with green representing Low Risk, purple representing Moderate risk, and orange representing High Risk. The root node shows the most powerful predictor. The color intensity and sample distribution numbers inside each box reflect the purity and majority class of that specific node. Across all the trees, the very first split happens when the Black population is 14.9%. Secondary splits, such as teen birth rates map out how structural disadvantages compound. The confusion matrix breaks down the testing counties across the three risk tiers. The diagonal cells show the successful predictions of 153 Low Risk counties, 121 Moderate Risk counties, and 110 High Risk counties were correctly classified.</p>
     <figure>
       <div class="figbox">
         <a href="images/dt_confusion_matrix.png"><img src="images/dt_confusion_matrix.png" alt="Decision Tree Confusion Matrix" loading="lazy" onerror="this.closest('.figbox').classList.add('missing')"></a>
@@ -153,10 +143,7 @@
     </figure>
 
     <h2>Conclusions</h2>
-    <p class=>The largest benefit of Decision Trees for studying community health is the high level of interpretability. 
-    While Naïve Bayes had a solid baseline accuracy of 59.23% the Decision Tree with a depth of 5 reached a testing accuracy of 61.64%. 
-    Trees provide concrete, real-world numeric cutoffs showing direct comparisons. The Decision Tree proves that community distress does not operate under isolation, health risks are driven by specific non-linear interactions and compounding structural distadvantages. This can help lead clear change, based on the data.</p>
-
+    <p>The largest benefit of Decision Trees for studying community health is the high level of interpretability. While Naïve Bayes had a solid baseline accuracy of 59.23% the Decision Tree with a depth of 5 reached a testing accuracy of 61.64%. Trees provide concrete, real-world numeric cutoffs showing direct comparisons. The Decision Tree proves that community distress does not operate under isolation, health risks are driven by specific non-linear interactions and compounding structural disadvantages. This can help lead clear change, based on the data.</p>
 </main>
 <footer class="foot">
   <div class="wrap">

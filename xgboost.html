@@ -50,8 +50,7 @@
 <main id="main" class="wrap">
 
     <h2>Overview</h2>
-      <p>XGBoosting builds on standard gradient boosting by adding explicit regularization and early stopping to prevent overfitting. Unlike gradient boosting, XGBoost includes complexity penalities directly in its objective function. It penalizes the number of terminal leaves in each tree and large leaf weights so individual trees cannot take on extreme values on small or noisy groups. In addition it uses second-order gradient information to find better tree splits faster. XGBoost monitors a validations set during traing anf uses early stopping to stop adding trees as soon as validayion loss stops improving, keeping the model from overfitting extra rounds. 
-</p>
+     <p>XGBoosting builds on standard gradient boosting by adding explicit regularization and early stopping to prevent overfitting. Unlike gradient boosting, XGBoost includes complexity penalties directly in its objective function. It penalizes the number of terminal leaves in each tree and large leaf weights so individual trees cannot take on extreme values on small or noisy groups. In addition, it uses second-order gradient information to find better tree splits faster. XGBoost monitors validations set during training and uses early stopping to stop adding trees as soon as validation loss stops improving, keeping the model from overfitting extra rounds.</p>
 <figure>
       <div class="figbox" style="height: auto !important; min-height: auto !important; max-height: none !important; overflow: visible !important; border: 1px solid #ccc; border-radius: 8px; padding: 10px; background: white;">
         <a href="https://commons.wikimedia.org/wiki/File:Optimizer_Animations.gif" target="_blank">
@@ -78,8 +77,7 @@
 
     <h2>Data Prep</h2>
     <p>Prepared dataset: <a href="https://github.com/isram1223/csci5612-project/blob/main/clean_data/clean_labeled_infant_risk.csv">clean_labeled_infant_risk.csv</a>, <a href="https://github.com/isram1223/csci5612-project/blob/main/clean_data/clean_labeled_community_type.csv">clean_labeled_community_type.csv</a>. Training set: <a href="https://github.com/isram1223/csci5612-project/blob/main/clean_data/xg_train.csv">xg_train.csv</a>. Testing set: <a href="https://github.com/isram1223/csci5612-project/blob/main/clean_data/xg_test.csv">xg_test.csv</a>.Raw data: <a href="https://github.com/isram1223/csci5612-project/tree/main/raw_data">raw_data folder</a>.</p>
-    <p> XGBoost is a supervised learning model and requires labeled outccomes and numeric inputs. County socioeconmic, demographic, health behavior, mental distress, and healthcare access vairbales were used along wtih community type. Community type was one-hot encoded into binary indicator columns for Metro, Micro.Suburban, and Rural counties. The three infant risk tier categories were also encoded into class labeles. The dataset was plit into 75% training and 25% testing. These paritions remained completely dijoint to prevent data leakage and ensure final test accuracy reflects true generalization on unseen counties.  </p>
-
+    <p>XGBoost is a supervised learning model and requires labeled outcomes and numeric inputs. County socioeconomic, demographic, health behavior, mental distress, and healthcare access variables were used along with community type. Community type was one-hot encoded into binary indicator columns for Metro, Micro/Suburban, and Rural counties. The three infant risk tier categories were also encoded into class labels. The dataset was split into 75% training and 25% testing. These partitions remained completely disjoint to prevent data leakage and ensure final test accuracy reflects true generalization on unseen counties.</p>
     <figure>
       <div class="figbox">
         <a href="images/xg_encoded_sample.png"><img src="images/xg_encoded_sample.png" alt="Sample of the Encoded XGBoost Dataset" loading="lazy" onerror="this.closest('.figbox').classList.add('missing')"></a>
@@ -114,12 +112,9 @@
 
     <h2>Code</h2>
     <p>View the code here: <a href="https://github.com/isram1223/csci5612-project/blob/main/code/xgb.py" target="_blank">xgb.py</a></p>
-    <p>Python was used using mainly pandas, numpy, scikit-learn, matplotlib, and the xgboosting package (XGBClassifier). A validation split carved out of the traing set was used to tune hyperparamteres and run early stopping (15) before evalauting the fixed model once on the testing set. </p>
-
+    <p>Python was used using mainly pandas, numpy, scikit-learn, matplotlib, and the xgboosting package (XGBClassifier). A validation split carved out of the training set was used to tune hyperparameters and run early stopping (15) before evaluating the fixed model once on the testing set.</p>
     <h2>Results</h2>
-    <p>Tuning learning rate across up to 150 boosting rounfs shwped validation accuracy pearking at 67.38% with a learning rate of 0.1, wher4e early stopping halted at 81 rounds.
-    Evaluated only one on the test set, the fixed XGBoost model achieved an accuracy of 67.90%, well above the baseline of 35.47%. It correctly classified 162 Low Risk, 122 mODERATE rISK, AND 139 high Risk counties. Feature importance showed that Balck population percentage, child ppoverty, teen birth rate, medican household income, food insecurity, and short sleep duration are the strongest predcitors of county infant health risk. </p>
-
+   <p>Tuning learning rate across up to 150 boosting rounds shaped validation accuracy peaking at 67.38% with a learning rate of 0.1, wher4e early stopping halted at 81 rounds. Evaluated only one on the test set, the fixed XGBoost model achieved an accuracy of 67.90%, well above the baseline of 35.47%. It correctly classified 162 Low Risk, 122 Moderate Risk, AND 139 high Risk counties. Feature importance showed that Black population percentage, child poverty, teen birth rate, median household income, food insecurity, and short sleep duration are the strongest predictors of county infant health risk.</p>
     <figure>
       <div class="figbox">
         <a href="images/xg_tuning_curve.png"><img src="images/xg_tuning_curve.png" alt="XGBoost Validation Accuracy as Boosting Rounds Are Added" loading="lazy" onerror="this.closest('.figbox').classList.add('missing')"></a>
@@ -165,11 +160,9 @@
         <tr><td>XGBoost</td><td>3-Class Risk Tier</td><td>35.47%</td><td>67.90%</td><td>+32.43 pp</td><td>lr = 0.1, early stopped at round 81</td></tr>
       </tbody>
     </table>
-    <p>Across all models predicting three-class infant health risk tier on the same 623 count ytest set, Gradient Boosting preformed the best at 68.70% accuracy beating XG Boost (67.90%) by less than 1 percentage point, AdaBoost (66.13%) by about 2.5 percentage points, the depth-5 Decision Tree (61.64%) by about 7 percentage points, and Mulitnomial Naive Bayes (59.23%) by about 9.5 percentage points. Logistic Regression reached 82.34% on a seperate binary high-risk task (<8.5% vs >8.5%) which is almost 21 percentage points better over the 61.48% baseline. Gradient Boosting had the alrgest over the 3-class baseline as 33.23 percentage points.  </p>
-
+    <p>Across all models predicting three-class infant health risk tier on the same 623 count test set, Gradient Boosting preformed the best at 68.70% accuracy beating XG Boost (67.90%) by less than 1 percentage point, AdaBoost (66.13%) by about 2.5 percentage points, the depth-5 Decision Tree (61.64%) by about 7 percentage points, and Multinomial Naive Bayes (59.23%) by about 9.5 percentage points. Logistic Regression reached 82.34% on a separate binary high-risk task (<8.5% vs >8.5%) which is almost 21 percentage points better over the 61.48% baseline. Gradient Boosting had the largest over the 3-class baseline as 33.23 percentage points.</p>
     <h2>Conclusions</h2>
-    <p>XGBoost achieved 67.90% test accuracy and identitifes 139 high Risk counties, the highest High Risk count among all three class models. This shows that Gradient Boosted trees with early stopping can reliably flag high-need communities without overfitting training noise. Together with Gradient Boosting (68.70%), these results confirm that systemic econmic hardship, racial disparities, teen birth rates, and daily health stressor combine at county level to shape infant health outcomes. </p>
-
+    <p>XGBoost achieved 67.90% test accuracy and identities 139 High Risk counties, the highest High-Risk count among all three class models. This shows that Gradient Boosted trees with early stopping can reliably flag high-need communities without overfitting training noise. Together with Gradient Boosting (68.70%), these results confirm that systemic economic hardship, racial disparities, teen birth rates, and daily health stressor combine at county level to shape infant health outcomes.</p>
 </main>
 <footer class="foot">
   <div class="wrap">
